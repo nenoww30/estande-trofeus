@@ -92,6 +92,86 @@
   .list-add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .list-add input { flex: 1 1 140px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: var(--text-main); font-size: 14px; }
   .list-add input:focus, .stat-input:focus { border-color: var(--accent); outline: none; }
+
+  /* ===== Retrospectiva (Wrapped) ===== */
+  #mainTabs { flex-wrap: wrap; }
+  .wrapped-btn { background: linear-gradient(135deg, #8b5cf6, #ec4899 55%, #f59e0b); color: #fff; border: none; font-weight: 800; padding: 10px 22px; cursor: pointer; border-radius: 999px; font-size: 14px; transition: transform 0.2s ease, filter 0.2s ease; }
+  .wrapped-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .wrapped-btn[hidden] { display: none; }
+
+  body.w-open { overflow: hidden; }
+  #wrappedOverlay { position: fixed; inset: 0; z-index: 3000; background: rgba(3,6,14,0.94); display: none; align-items: center; justify-content: center; }
+  #wrappedOverlay.open { display: flex; }
+  .w-stage { position: relative; width: min(100vw, 460px); height: min(100dvh, 840px); border-radius: 18px; overflow: hidden; background: #0b1020; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+  @media (max-width: 480px) { .w-stage { border-radius: 0; height: 100dvh; } }
+
+  .w-progress { position: absolute; top: 10px; left: 12px; right: 56px; display: flex; gap: 4px; z-index: 5; }
+  .w-seg { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.25); }
+  .w-seg.done, .w-seg.cur { background: #fff; }
+  .w-seg.cur { box-shadow: 0 0 8px rgba(255,255,255,0.7); }
+  .w-close { position: absolute; top: 2px; right: 6px; z-index: 6; background: transparent; border: none; color: #fff; font-size: 30px; line-height: 1; width: 44px; height: 44px; cursor: pointer; border-radius: 50%; }
+  .w-close:hover { background: rgba(255,255,255,0.15); }
+  .w-hit { position: absolute; top: 56px; bottom: 0; z-index: 4; background: transparent; border: none; cursor: pointer; padding: 0; }
+  .w-hit.prev { left: 0; width: 32%; }
+  .w-hit.next { right: 0; width: 68%; }
+  .w-close:focus-visible, .w-hit:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+  .w-slide { position: absolute; inset: 0; padding: 72px 26px 36px 26px; display: flex; flex-direction: column; justify-content: center; gap: 14px; color: #fff; text-align: center; overflow: hidden; }
+  .w-slide > * { animation: wUp 0.6s ease both; }
+  .w-slide > *:nth-child(2) { animation-delay: 0.08s; }
+  .w-slide > *:nth-child(3) { animation-delay: 0.16s; }
+  .w-slide > *:nth-child(4) { animation-delay: 0.24s; }
+  .w-slide > *:nth-child(5) { animation-delay: 0.32s; }
+  .w-slide > *:nth-child(n+6) { animation-delay: 0.4s; }
+  @keyframes wUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .w-slide > * { animation: none; } .wrapped-btn { transition: none; } }
+
+  .w-t1 { background: radial-gradient(circle at 20% 15%, #7c3aed 0%, transparent 55%), radial-gradient(circle at 85% 90%, #ec4899 0%, transparent 55%), #1a1040; }
+  .w-t2 { background: radial-gradient(circle at 80% 10%, #f59e0b 0%, transparent 50%), radial-gradient(circle at 10% 95%, #b45309 0%, transparent 55%), #2a1604; }
+  .w-t3 { background: radial-gradient(circle at 50% 0%, #fde047 0%, transparent 45%), radial-gradient(circle at 50% 100%, #d97706 0%, transparent 60%), #3b2204; }
+  .w-t4 { background: radial-gradient(circle at 15% 20%, #2563eb 0%, transparent 55%), radial-gradient(circle at 90% 85%, #0ea5e9 0%, transparent 55%), #08183a; }
+  .w-t5 { background: radial-gradient(circle at 85% 15%, #16a34a 0%, transparent 55%), radial-gradient(circle at 10% 90%, #0d9488 0%, transparent 55%), #062417; }
+  .w-t6 { background: radial-gradient(circle at 20% 90%, #db2777 0%, transparent 55%), radial-gradient(circle at 90% 10%, #7c3aed 0%, transparent 50%), #230a2e; }
+  .w-t7 { background: radial-gradient(circle at 50% 0%, #ef4444 0%, transparent 50%), radial-gradient(circle at 0% 100%, #9a3412 0%, transparent 55%), #2a0a0a; }
+
+  .w-kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+  .w-huge { margin: 0; font-size: clamp(38px, 12vw, 58px); line-height: 1.02; font-weight: 900; letter-spacing: -0.02em; word-break: break-word; }
+  .w-grad { background: linear-gradient(90deg, #fde047, #fb923c, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .w-sub { margin: 0; font-size: 17px; line-height: 1.4; opacity: 0.92; }
+  .w-hint { margin: 12px 0 0 0; font-size: 13px; opacity: 0.7; }
+  .w-note { margin: 8px 0 0 0; font-size: 12.5px; line-height: 1.4; opacity: 0.75; }
+  .w-bignum { display: block; font-size: clamp(64px, 22vw, 110px); line-height: 1; font-weight: 900; letter-spacing: -0.03em; }
+  .w-emoji { font-size: 64px; line-height: 1; }
+
+  .w-stats { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  .w-stat { background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 14px 18px; display: flex; align-items: baseline; gap: 14px; }
+  .w-stat .w-n { font-size: 44px; font-weight: 900; line-height: 1; min-width: 70px; }
+  .w-stat .w-l { font-size: 15px; opacity: 0.92; }
+
+  .w-bars { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  .w-bar-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
+  .w-bar-name { font-weight: 800; font-size: 17px; }
+  .w-bar-name small { font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; margin-left: 6px; }
+  .w-bar-val { font-weight: 900; font-size: 20px; }
+  .w-bar-track { grid-column: 1 / -1; height: 14px; border-radius: 999px; background: rgba(255,255,255,0.15); overflow: hidden; }
+  .w-bar-fill { height: 100%; border-radius: 999px; background: var(--c, #fff); min-width: 6px; transform-origin: left; animation: wGrow 0.9s 0.3s ease both; }
+  @keyframes wGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .w-bar-fill { animation: none; } }
+
+  .w-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+  .w-list li { background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 9px 14px; display: flex; align-items: center; gap: 12px; font-size: 14.5px; }
+  .w-list .w-li-emoji { font-size: 24px; flex-shrink: 0; }
+  .w-list .w-li-main { display: flex; flex-direction: column; min-width: 0; }
+  .w-list .w-li-main strong { overflow-wrap: anywhere; }
+  .w-list .w-li-main span { font-size: 12.5px; opacity: 0.75; }
+  .w-list li.w-more { justify-content: center; opacity: 0.8; font-style: italic; }
+
+  .w-player-name { margin: 0; font-size: clamp(34px, 10vw, 48px); font-weight: 900; }
+  .w-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .w-chip { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 6px 14px; font-size: 13.5px; font-weight: 700; }
+  .w-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .w-tag { background: rgba(255,255,255,0.14); border-radius: 8px; padding: 4px 10px; font-size: 12.5px; }
+  .w-admin-note { margin-top: 10px; padding: 10px 12px; border: 1px dashed rgba(255,255,255,0.45); border-radius: 10px; font-size: 12.5px; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -99,6 +179,7 @@
 <nav id="mainTabs" aria-label="Seções">
   <button class="tab-btn active" data-tab="estande">🏆 Estande</button>
   <button class="tab-btn" data-tab="perfis">👤 Perfis</button>
+  <button type="button" class="wrapped-btn" id="openWrappedBtn" hidden>✨ Retrospectiva 2026</button>
 </nav>
 <div id="viewEstande">
 <section id="rankingTrofeus" aria-label="Ranking de competidores"></section>
@@ -439,6 +520,306 @@ function initProfiles() {
   });
 }
 document.addEventListener('DOMContentLoaded', initProfiles);
+
+// ===== RETROSPECTIVA (WRAPPED) =====
+// Usa: items, profiles, PLAYERS, CAN_EDIT, monthOrder, escapeHtml, playerSlug
+// Os dados são calculados na hora a partir dos troféus (com ano 2026) e dos perfis.
+// Prêmios individuais não têm ano no cadastro, por isso só entram na parte de carreira.
+
+const WRAPPED_YEAR = '2026';
+const WRAPPED_DEADLINE = new Date(2027, 0, 1); // some do público à meia-noite de 01/01/2027 (relógio do aparelho)
+
+function wrappedAvailable() { return CAN_EDIT || new Date() < WRAPPED_DEADLINE; }
+
+function wParseCampanha(txt) {
+  const s = String(txt || '');
+  const m = s.match(/(\d+)\s*V\s*(\d+)\s*E\s*(\d+)\s*D/i);
+  const g = s.match(/(\d+)\s*gols?/i);
+  return m ? { v: +m[1], e: +m[2], d: +m[3], g: g ? +g[1] : 0 } : null;
+}
+
+function wYear(x) { return String(x.year || '').trim() === WRAPPED_YEAR; }
+function wPlural(n, um, varios) { return n === 1 ? um : varios; }
+function wColor(name) { return `var(--color-${playerSlug(name)})`; }
+function wJoin(names) {
+  if (names.length <= 1) return names.join('');
+  return names.slice(0, -1).join(', ') + ' e ' + names[names.length - 1];
+}
+
+function computeWrapped() {
+  const names = Object.keys(PLAYERS);
+  const trofeus = items.filter(i => i.type === 'trofeu' && wYear(i));
+  const semAno = items.filter(i => i.type === 'trofeu' && !String(i.year || '').trim()).length;
+
+  const per = {};
+  names.forEach(n => {
+    const mine = trofeus.filter(t => t.player === n);
+    const camps = ((profiles[n] && profiles[n].championships) || []).filter(wYear);
+    let v = 0, e = 0, d = 0, g = 0;
+    camps.forEach(c => { const p = wParseCampanha(c.result); if (p) { v += p.v; e += p.e; d += p.d; g += p.g; } });
+    per[n] = { titulos: mine, camps, v, e, d, g, jogos: v + e + d };
+  });
+
+  const comps = new Set();
+  trofeus.forEach(t => comps.add(String(t.competition || t.name || '').trim().toLowerCase()));
+  names.forEach(n => per[n].camps.forEach(c => comps.add(String(c.name || '').trim().toLowerCase())));
+  comps.delete('');
+
+  const monthMap = {};
+  trofeus.forEach(t => { if (t.month) (monthMap[t.month] = monthMap[t.month] || []).push(t); });
+  const monthCounts = Object.keys(monthMap).map(m => ({ month: m, n: monthMap[m].length }));
+  const maxMonth = monthCounts.reduce((a, m) => Math.max(a, m.n), 0);
+  const topMonths = monthCounts.filter(m => m.n === maxMonth).sort((a, b) => monthOrder[a.month] - monthOrder[b.month]).map(m => m.month);
+
+  const ranking = names.map(n => ({ nome: n, qtd: per[n].titulos.length }))
+    .sort((a, b) => b.qtd - a.qtd);
+  const maxTitulos = ranking.length ? ranking[0].qtd : 0;
+  const lideres = ranking.filter(r => r.qtd === maxTitulos && maxTitulos > 0).map(r => r.nome);
+
+  return { names, trofeus, semAno, per, comps, monthMap, topMonths, maxMonth, ranking, maxTitulos, lideres };
+}
+
+function wLeader(names, fn) {
+  let best = 0;
+  names.forEach(n => { best = Math.max(best, fn(n)); });
+  if (best <= 0) return null;
+  return { names: names.filter(n => fn(n) === best), value: best };
+}
+
+function buildWrappedSlides() {
+  const D = computeWrapped();
+  const slides = [];
+  const e = escapeHtml;
+  const hasData = D.trofeus.length > 0 || D.names.some(n => D.per[n].camps.length > 0);
+
+  // 1) abertura
+  slides.push({ theme: 'w-t1', label: 'Abertura', html: `
+    <p class="w-kicker">Estande de Troféus</p>
+    <h2 class="w-huge">Retrospectiva <span class="w-grad">${WRAPPED_YEAR}</span></h2>
+    <p class="w-sub">O ano dos campeonatos, em números.</p>
+    <p class="w-hint">Toque, use as setas ou deslize para avançar</p>` });
+
+  if (!hasData) {
+    slides.push({ theme: 'w-t2', label: 'Sem dados', html: `
+      <div class="w-emoji" aria-hidden="true">🏆</div>
+      <h2 class="w-huge">Ainda sem troféus em ${WRAPPED_YEAR}</h2>
+      <p class="w-sub">Quando os campeonatos do ano forem registrados com o ano ${WRAPPED_YEAR}, a retrospectiva aparece aqui.</p>` });
+  } else {
+    // 2) números do ano
+    const mesesAtivos = Object.keys(D.monthMap).length;
+    const stats = [
+      [D.trofeus.length, wPlural(D.trofeus.length, 'troféu conquistado', 'troféus conquistados')],
+      [D.comps.size, wPlural(D.comps.size, 'competição disputada', 'competições disputadas')]
+    ];
+    if (mesesAtivos > 0) stats.push([mesesAtivos, wPlural(mesesAtivos, 'mês com título', 'meses com título')]);
+    slides.push({ theme: 'w-t2', label: 'Números do ano', html: `
+      <p class="w-kicker">${WRAPPED_YEAR} em números</p>
+      <div class="w-stats">${stats.map(([n, l]) => `<div class="w-stat"><span class="w-n" data-count="${n}">${n}</span><span class="w-l">${l}</span></div>`).join('')}</div>` });
+
+    // 3) campeão do ano
+    if (D.lideres.length) {
+      const um = D.lideres.length === 1;
+      const nomes = D.lideres.map(n => `<span style="color:${wColor(n)}; filter: brightness(1.35)">${e(n)}</span>`);
+      slides.push({ theme: 'w-t3', label: 'Campeão do ano', html: `
+        <p class="w-kicker">${um ? 'Campeão do ano' : 'Campeões do ano (empate)'}</p>
+        <div class="w-emoji" aria-hidden="true">👑</div>
+        <h2 class="w-huge">${nomes.join(' <span style="opacity:.7">&amp;</span> ')}</h2>
+        <p class="w-sub"><strong data-count="${D.maxTitulos}">${D.maxTitulos}</strong> ${wPlural(D.maxTitulos, 'título', 'títulos')} em ${WRAPPED_YEAR}${um ? '' : ' cada'}</p>` });
+    }
+
+    // 4) placar do ano
+    if (D.trofeus.length) {
+      const rows = D.ranking.map(r => {
+        const retired = PLAYERS[r.nome].status === 'aposentado';
+        const w = D.maxTitulos ? Math.round((r.qtd / D.maxTitulos) * 100) : 0;
+        return `<div class="w-bar-row" style="--c:${wColor(r.nome)}"><span class="w-bar-name">${e(r.nome)}${retired ? '<small>aposentado</small>' : ''}</span><span class="w-bar-val">${r.qtd}</span><div class="w-bar-track"><div class="w-bar-fill" style="width:${w}%"></div></div></div>`;
+      }).join('');
+      slides.push({ theme: 'w-t4', label: 'Placar do ano', html: `
+        <p class="w-kicker">Placar de títulos ${WRAPPED_YEAR}</p>
+        <div class="w-bars">${rows}</div>` });
+    }
+
+    // 5) mês mais cheio
+    if (D.topMonths.length) {
+      const total = D.maxMonth;
+      slides.push({ theme: 'w-t5', label: 'Mês mais movimentado', html: `
+        <p class="w-kicker">Mês mais movimentado</p>
+        <div class="w-emoji" aria-hidden="true">📅</div>
+        <h2 class="w-huge">${D.topMonths.map(e).join(' e ')}</h2>
+        <p class="w-sub">${total} ${wPlural(total, 'troféu', 'troféus')} ${D.topMonths.length > 1 ? 'em cada um' : 'nesse mês'}</p>` });
+    }
+
+    // 6) linha do tempo
+    if (D.trofeus.length) {
+      const sorted = [...D.trofeus].sort((a, b) => (monthOrder[a.month] || 99) - (monthOrder[b.month] || 99) || a.id - b.id);
+      const MAX = 7;
+      const lis = sorted.slice(0, MAX).map(t => `<li><span class="w-li-emoji" aria-hidden="true">${e(t.emoji) || '🏆'}</span><span class="w-li-main"><strong>${e(t.name)}</strong><span>${t.month ? e(t.month) + ' · ' : ''}${e(t.player)}</span></span></li>`).join('');
+      const extra = sorted.length > MAX ? `<li class="w-more">+ ${sorted.length - MAX} ${wPlural(sorted.length - MAX, 'troféu', 'troféus')}</li>` : '';
+      slides.push({ theme: 'w-t6', label: 'Linha do tempo', html: `
+        <p class="w-kicker">Os títulos de ${WRAPPED_YEAR}</p>
+        <ul class="w-list">${lis}${extra}</ul>` });
+    }
+
+    // 7) um slide por competidor com dados do ano
+    D.names.forEach(n => {
+      const p = D.per[n];
+      if (!p.titulos.length && !p.camps.length) return;
+      const chips = [];
+      chips.push(`<span class="w-chip">🏆 ${p.titulos.length} ${wPlural(p.titulos.length, 'título', 'títulos')}</span>`);
+      chips.push(`<span class="w-chip">🎮 ${p.camps.length} ${wPlural(p.camps.length, 'campeonato com registro', 'campeonatos com registro')}</span>`);
+      if (p.jogos > 0) chips.push(`<span class="w-chip">⚽ ${p.jogos} ${wPlural(p.jogos, 'jogo', 'jogos')}: ${p.v}V ${p.e}E ${p.d}D</span>`);
+      if (p.g > 0) chips.push(`<span class="w-chip">🥅 ${p.g} ${wPlural(p.g, 'gol', 'gols')}</span>`);
+      const tags = [...new Set([...p.titulos.map(t => t.name), ...p.camps.map(c => c.name)].map(x => String(x || '').trim()).filter(Boolean))]
+        .slice(0, 8).map(x => `<span class="w-tag">${e(x)}</span>`).join('');
+      slides.push({ theme: 'w-t7', label: n, html: `
+        <p class="w-kicker">${WRAPPED_YEAR} de</p>
+        <h2 class="w-player-name" style="color:${wColor(n)}; filter: brightness(1.4)">${e(n)}</h2>
+        <div class="w-chips">${chips.join('')}</div>
+        ${tags ? `<div class="w-tags">${tags}</div>` : ''}` });
+    });
+  }
+
+  // 8) carreira (dados dos perfis; não separados por ano)
+  const names = D.names;
+  const prof = n => profiles[n] || emptyProfile();
+  const aprov = n => { const s = prof(n).stats; const j = s.vitorias + s.empates + s.derrotas; return j ? Math.round(((s.vitorias * 3 + s.empates) / (j * 3)) * 100) : 0; };
+  const lead = [
+    ['🥇', 'Mais vitórias', wLeader(names, n => prof(n).stats.vitorias), ''],
+    ['🥅', 'Mais gols marcados', wLeader(names, n => prof(n).stats.golsPro), ''],
+    ['📈', 'Melhor aproveitamento', wLeader(names, aprov), '%'],
+    ['🛡️', 'Mais clubes comandados', wLeader(names, n => prof(n).teams.length), ''],
+    ['⭐', 'Mais prêmios individuais', wLeader(names, n => items.filter(i => i.type === 'premio' && i.player === n).length), '']
+  ].filter(l => l[2]);
+  if (lead.length) {
+    const jogosTot = names.reduce((a, n) => { const s = prof(n).stats; return a + s.vitorias + s.empates + s.derrotas; }, 0);
+    const golsTot = names.reduce((a, n) => a + prof(n).stats.golsPro, 0);
+    const lis = lead.map(([ic, label, l, suf]) => `<li><span class="w-li-emoji" aria-hidden="true">${ic}</span><span class="w-li-main"><strong>${e(wJoin(l.names))}</strong><span>${label} · ${l.value}${suf}</span></span></li>`).join('');
+    slides.push({ theme: 'w-t4', label: 'Carreira', html: `
+      <p class="w-kicker">Na carreira</p>
+      <ul class="w-list">${lis}</ul>
+      ${jogosTot > 0 ? `<p class="w-note">Somando todos: ${jogosTot} jogos e ${golsTot} gols. Dados dos perfis, de toda a história (não só de ${WRAPPED_YEAR}).</p>` : ''}` });
+  }
+
+  // 9) encerramento
+  const adminNote = CAN_EDIT ? `<div class="w-admin-note">Prévia do admin: na página pública a retrospectiva fica visível até 31/12/${WRAPPED_YEAR}.${D.semAno ? ` ${D.semAno} ${wPlural(D.semAno, 'troféu sem ano ficou', 'troféus sem ano ficaram')} de fora; preencha o ano para incluir.` : ''}</div>` : '';
+  slides.push({ theme: 'w-t1', label: 'Encerramento', html: `
+    <div class="w-emoji" aria-hidden="true">✨</div>
+    <h2 class="w-huge">Até <span class="w-grad">${+WRAPPED_YEAR + 1}</span></h2>
+    <p class="w-sub">Que venham mais campeonatos e mais troféus para o estande.</p>
+    <p class="w-note">Retrospectiva disponível até 31/12/${WRAPPED_YEAR}.</p>
+    ${adminNote}` });
+
+  return slides;
+}
+
+let wrappedSlides = [];
+let wrappedIndex = 0;
+let wrappedLastFocus = null;
+let wrappedTouchX = null;
+
+function wAnimateCounts(root) {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count, 10) || 0;
+    if (reduce || target === 0) { el.textContent = String(target); return; }
+    const start = performance.now();
+    const dur = 900;
+    el.textContent = '0';
+    (function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+  });
+}
+
+function renderWrappedSlide() {
+  const ov = document.getElementById('wrappedOverlay');
+  const slide = wrappedSlides[wrappedIndex];
+  const box = ov.querySelector('.w-slide');
+  box.className = 'w-slide ' + slide.theme;
+  box.innerHTML = slide.html;
+  box.setAttribute('aria-label', `Slide ${wrappedIndex + 1} de ${wrappedSlides.length}: ${slide.label}`);
+  ov.querySelector('.w-progress').innerHTML = wrappedSlides.map((_, i) =>
+    `<span class="w-seg${i < wrappedIndex ? ' done' : i === wrappedIndex ? ' cur' : ''}"></span>`).join('');
+  wAnimateCounts(box);
+}
+
+function wrappedGo(delta) {
+  const next = wrappedIndex + delta;
+  if (next < 0) return;
+  if (next >= wrappedSlides.length) { closeWrapped(); return; }
+  wrappedIndex = next;
+  renderWrappedSlide();
+}
+
+function openWrapped() {
+  if (!wrappedAvailable()) return;
+  wrappedSlides = buildWrappedSlides();
+  wrappedIndex = 0;
+  const ov = document.getElementById('wrappedOverlay');
+  wrappedLastFocus = document.activeElement;
+  ov.classList.add('open');
+  document.body.classList.add('w-open');
+  renderWrappedSlide();
+  ov.querySelector('.w-close').focus();
+}
+
+function closeWrapped() {
+  const ov = document.getElementById('wrappedOverlay');
+  ov.classList.remove('open');
+  document.body.classList.remove('w-open');
+  if (wrappedLastFocus && wrappedLastFocus.focus) wrappedLastFocus.focus();
+}
+
+function initWrapped() {
+  const btn = document.getElementById('openWrappedBtn');
+  if (!btn) return;
+  btn.hidden = !wrappedAvailable();
+  if (btn.hidden) return;
+
+  const ov = document.createElement('div');
+  ov.id = 'wrappedOverlay';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.setAttribute('aria-label', `Retrospectiva ${WRAPPED_YEAR}`);
+  ov.innerHTML = `<div class="w-stage">
+      <div class="w-progress" aria-hidden="true"></div>
+      <button type="button" class="w-close" aria-label="Fechar retrospectiva">&times;</button>
+      <div class="w-slide" role="group" aria-roledescription="slide" aria-live="polite"></div>
+      <button type="button" class="w-hit prev" aria-label="Slide anterior"></button>
+      <button type="button" class="w-hit next" aria-label="Próximo slide"></button>
+    </div>`;
+  document.body.appendChild(ov);
+
+  btn.addEventListener('click', openWrapped);
+  ov.querySelector('.w-close').addEventListener('click', closeWrapped);
+  ov.querySelector('.w-hit.prev').addEventListener('click', () => wrappedGo(-1));
+  ov.querySelector('.w-hit.next').addEventListener('click', () => wrappedGo(1));
+  ov.addEventListener('click', e => { if (e.target === ov) closeWrapped(); });
+
+  ov.addEventListener('touchstart', e => { wrappedTouchX = e.changedTouches[0].clientX; }, { passive: true });
+  ov.addEventListener('touchend', e => {
+    if (wrappedTouchX === null) return;
+    const dx = e.changedTouches[0].clientX - wrappedTouchX;
+    wrappedTouchX = null;
+    if (Math.abs(dx) > 50) { wrappedGo(dx < 0 ? 1 : -1); e.preventDefault(); }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!ov.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeWrapped(); }
+    else if (e.key === 'ArrowRight') { wrappedGo(1); }
+    else if (e.key === 'ArrowLeft') { wrappedGo(-1); }
+    else if (e.key === 'Tab') {
+      const f = [...ov.querySelectorAll('button')];
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', initWrapped);
 
 function renderGaleria() {
   const container = document.getElementById('galeriaEstande');
